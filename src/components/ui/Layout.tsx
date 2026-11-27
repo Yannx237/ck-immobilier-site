@@ -32,7 +32,7 @@ export const SectionHeader = ({ title, description, action, as: Heading = 'h2', 
     <div className="max-w-2xl">
       <Heading
         className={cn(
-          'font-semibold tracking-tight text-ink text-balance',
+          'font-bold text-ink text-balance',
           Heading === 'h1' ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-[28px]',
         )}
       >

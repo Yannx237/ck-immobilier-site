@@ -1,34 +1,42 @@
+import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Check, MapPin } from 'lucide-react';
+import { Check, Heart, KeyRound, MessageCircle, Share, ShieldCheck } from 'lucide-react';
+import founderPhoto from '../assets/branding/colbert_kouatcho.webp';
 import { MobileContactBar } from '../components/layout/MobileContactBar';
 import { ContactPanel } from '../components/property/ContactPanel';
+import { ListingRow } from '../components/property/ListingRow';
 import { Price } from '../components/property/Price';
-import { PropertyCard } from '../components/property/PropertyCard';
 import { PropertyFacts } from '../components/property/PropertyFacts';
 import { PropertyGallery } from '../components/property/PropertyGallery';
 import { PropertyMap } from '../components/property/PropertyMap';
 import { ButtonLink } from '../components/ui/Button';
-import { Container, Section, SectionHeader } from '../components/ui/Layout';
-import { Tag } from '../components/ui/Tag';
-import { TextLink } from '../components/ui/TextLink';
+import { Container, Section } from '../components/ui/Layout';
+import { SITE } from '../config/site';
 import { getProperty, properties } from '../data/properties';
-import { locationLabel, propertyMessage } from '../lib/property';
+import { useFavorites } from '../hooks/useFavorites';
+import { cn } from '../lib/cn';
+import { locationLabel, propertyMessage, specLine } from '../lib/property';
 
-const SubHeading = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="mb-4 text-xl font-semibold tracking-tight text-ink">{children}</h2>
+const Block = ({ title, children, className }: { title?: string; children: React.ReactNode; className?: string }) => (
+  <section className={cn('border-b border-line py-8', className)}>
+    {title && <h2 className="mb-5 text-[22px] font-semibold text-ink">{title}</h2>}
+    {children}
+  </section>
 );
 
 export const PropertyDetails = () => {
   const { id } = useParams<{ id: string }>();
   const { t } = useTranslation();
+  const { isFavorite, toggle } = useFavorites();
+  const [copied, setCopied] = useState(false);
   const property = getProperty(id);
 
   if (!property) {
     return (
       <Section>
         <title>{t('notFound.metaTitle')}</title>
-        <h1 className="text-3xl font-semibold tracking-tight text-ink">{t('property.notFoundTitle')}</h1>
+        <h1 className="text-3xl font-bold text-ink">{t('property.notFoundTitle')}</h1>
         <p className="mt-3 text-muted">{t('property.notFoundText')}</p>
         <ButtonLink to="/catalogue" className="mt-6">
           {t('property.notFoundCta')}
@@ -37,86 +45,131 @@ export const PropertyDetails = () => {
     );
   }
 
-  const sameCity = properties.filter((p) => p.id !== property.id && p.city === property.city);
-  const similar = (sameCity.length > 0 ? sameCity : properties.filter((p) => p.id !== property.id)).slice(0, 3);
-  const backTo = `/catalogue?type=${property.listingType}`;
+  const saved = isFavorite(property.id);
+  const others = properties.filter((p) => p.id !== property.id);
+  const sameCity = others.filter((p) => p.city === property.city);
+
+  const share = async () => {
+    const url = window.location.href;
+    try {
+      if (navigator.share) await navigator.share({ title: property.title, url });
+      else {
+        await navigator.clipboard.writeText(url);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      }
+    } catch {
+      /* partage annulé par le visiteur */
+    }
+  };
+
+  // Atouts réels uniquement : le contrôle du titre foncier ne concerne que les biens en vente.
+  const highlights = [
+    property.listingType === 'SALE' && { icon: ShieldCheck, title: t('property.highlightTitleSale'), text: t('property.highlightTextSale') },
+    { icon: KeyRound, title: t('property.highlightTitleDirect'), text: t('property.highlightTextDirect') },
+    { icon: MessageCircle, title: t('property.highlightTitleReply'), text: t('property.highlightTextReply') },
+  ].filter(Boolean) as { icon: typeof ShieldCheck; title: string; text: string }[];
+
+  const action = 'flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-ink underline-offset-4 hover:bg-mist hover:underline';
 
   return (
     <>
       <title>{`${property.title}, ${property.city} — CK Immobilier`}</title>
       <meta name="description" content={property.description} />
 
-      <Container className="pt-6 pb-16 max-md:pb-40">
-        <TextLink to={backTo} direction="back" className="mb-5">
-          {t('property.back')}
-        </TextLink>
+      <Container className="pt-6 pb-16 max-md:pb-40 lg:max-w-[1180px]">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <h1 className="text-2xl font-semibold text-ink sm:text-[26px]">{property.title}</h1>
+          <div className="-mx-3 flex gap-1">
+            <button type="button" onClick={share} className={action}>
+              <Share aria-hidden="true" className="size-4" strokeWidth={2} />
+              {copied ? t('property.copied') : t('property.share')}
+            </button>
+            <button type="button" onClick={() => toggle(property.id)} aria-pressed={saved} className={action}>
+              <Heart aria-hidden="true" className={cn('size-4', saved && 'fill-cobalt text-cobalt')} strokeWidth={2} />
+              {saved ? t('property.saved') : t('property.save')}
+            </button>
+          </div>
+        </div>
 
         <PropertyGallery title={property.title} images={property.images} />
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-12">
-          <div className="space-y-10 lg:col-span-8">
-            <header>
-              <div className="flex flex-wrap gap-2">
-                <Tag>{t(`listing.${property.listingType}`)}</Tag>
-                {property.isExclusive && <Tag tone="accent">{t('listing.exclusive')}</Tag>}
-              </div>
-              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-ink sm:text-4xl">
-                {property.title}
-              </h1>
-              <p className="mt-2 flex items-center gap-1.5 text-muted">
-                <MapPin className="size-4" strokeWidth={1.75} />
-                {locationLabel(property)}
+        <div className="grid gap-x-20 lg:grid-cols-[1fr_380px]">
+          <div>
+            <Block className="pt-6">
+              <p className="text-[22px] font-semibold text-ink max-md:text-lg">
+                {t(`listing.${property.listingType}`)} · {locationLabel(property)}
               </p>
+              <p className="mt-1 text-muted">{specLine(property, t)}</p>
               <div className="mt-3 lg:hidden">
                 <Price property={property} size="lg" />
               </div>
-            </header>
+            </Block>
 
-            <PropertyFacts property={property} />
+            <Block>
+              <div className="flex items-center gap-4">
+                <img src={founderPhoto} alt="" className="size-12 rounded-full object-cover object-top" />
+                <div>
+                  <p className="font-semibold text-ink">{t('property.hostedBy', { name: SITE.founder })}</p>
+                  <p className="text-sm text-muted">{t('property.agentRole')}</p>
+                </div>
+              </div>
+            </Block>
 
-            <section>
-              <SubHeading>{t('property.description')}</SubHeading>
-              <p className="max-w-[65ch] leading-relaxed text-ink/85">{property.description}</p>
-            </section>
+            <Block>
+              <ul className="space-y-6">
+                {highlights.map(({ icon: Icon, title, text }) => (
+                  <li key={title} className="flex gap-5">
+                    <Icon aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-ink" strokeWidth={1.6} />
+                    <div>
+                      <p className="font-semibold text-ink">{title}</p>
+                      <p className="text-sm text-muted">{text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </Block>
 
-            <section>
-              <SubHeading>{t('property.features')}</SubHeading>
-              <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            <Block title={t('property.description')}>
+              <p className="max-w-[65ch] leading-relaxed text-ink">{property.description}</p>
+            </Block>
+
+            <Block title={t('property.facts')}>
+              <PropertyFacts property={property} />
+            </Block>
+
+            <Block title={t('property.features')}>
+              <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
                 {property.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5 text-ink/85">
-                    <Check className="mt-0.5 size-4 shrink-0 text-cobalt" strokeWidth={2} />
+                  <li key={feature} className="flex items-start gap-4 text-ink">
+                    <Check aria-hidden="true" className="mt-0.5 size-5 shrink-0" strokeWidth={1.75} />
                     {feature}
                   </li>
                 ))}
               </ul>
-            </section>
+            </Block>
 
-            <section>
-              <SubHeading>{t('property.location')}</SubHeading>
-              <PropertyMap properties={[property]} zoom={14} className="h-[320px]" />
-            </section>
+            <Block title={t('property.location')} className="border-b-0">
+              <p className="mb-4 text-muted">{locationLabel(property)}</p>
+              <PropertyMap properties={[property]} zoom={14} className="h-[360px]" />
+            </Block>
           </div>
 
-          <aside className="hidden lg:col-span-4 lg:block">
+          <aside className="hidden pt-8 lg:block">
             <div className="sticky top-[96px]">
               <ContactPanel property={property} />
             </div>
           </aside>
         </div>
-      </Container>
 
-      {similar.length > 0 && (
-        <Section tone="mist">
-          <SectionHeader
+        <div className="border-t border-line pt-6">
+          <ListingRow
             title={sameCity.length > 0 ? t('property.similar', { city: property.city }) : t('property.similarFallback')}
+            properties={sameCity.length > 0 ? sameCity : others}
+            seeAllTo={`/catalogue?city=${encodeURIComponent(property.city)}`}
           />
-          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {similar.map((p) => (
-              <PropertyCard key={p.id} property={p} />
-            ))}
-          </div>
-        </Section>
-      )}
+        </div>
+      </Container>
 
       <MobileContactBar
         message={propertyMessage(property, t, 'whatsappMessage')}

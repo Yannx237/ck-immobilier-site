@@ -8,7 +8,7 @@ interface PropertyGalleryProps {
   images: string[];
 }
 
-const GalleryViewer = ({
+export const GalleryViewer = ({
   title,
   images,
   index,
@@ -66,24 +66,19 @@ const GalleryViewer = ({
   );
 };
 
-/** Grille photo de la fiche bien : une grande image et deux vignettes, ouvrant une visionneuse plein écran. */
+/** Mosaïque de la fiche bien, à la manière d'Airbnb : une grande photo et quatre vignettes, visionneuse plein écran. */
 export const PropertyGallery = ({ title, images }: PropertyGalleryProps) => {
   const { t } = useTranslation();
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
-  const [main, ...rest] = images;
-  const side = rest.slice(0, 2);
+  const [mobileIndex, setMobileIndex] = useState(0);
+  const thumbs = images.slice(1, 5);
 
-  const tile = (src: string, index: number, className?: string) => (
-    <button
-      key={src}
-      type="button"
-      onClick={() => setViewerIndex(index)}
-      className={cn('group relative overflow-hidden rounded-xl bg-mist', className)}
-    >
+  const photo = (src: string, index: number, className?: string) => (
+    <button key={src} type="button" onClick={() => setViewerIndex(index)} className={cn('group relative min-h-0 overflow-hidden bg-mist', className)}>
       <img
         src={src}
         alt={t('property.photoAlt', { title, index: index + 1 })}
-        className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+        className="size-full object-cover transition-[filter] duration-200 group-hover:brightness-90"
         loading={index === 0 ? 'eager' : 'lazy'}
       />
     </button>
@@ -91,30 +86,40 @@ export const PropertyGallery = ({ title, images }: PropertyGalleryProps) => {
 
   return (
     <>
-      <div className={cn('grid gap-3 md:h-[480px]', side.length > 0 && 'md:grid-cols-3 md:grid-rows-2')}>
-        {tile(main, 0, cn('aspect-[4/3] md:aspect-auto md:h-full', side.length > 0 && 'md:col-span-2 md:row-span-2'))}
-        {side.map((src, i) => tile(src, i + 1, 'hidden min-h-0 md:block md:h-full'))}
+      {/* Mobile : carrousel plein cadre qu'on fait glisser. */}
+      <div className="relative -mx-4 sm:-mx-6 md:hidden">
+        <div
+          className="scrollbar-none flex aspect-[4/3] snap-x snap-mandatory overflow-x-auto"
+          onScroll={(e) => setMobileIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+        >
+          {images.map((src, i) => photo(src, i, 'w-full shrink-0 snap-center'))}
+        </div>
+        <span className="absolute right-4 bottom-4 rounded-md bg-ink/75 px-2 py-0.5 text-xs font-semibold text-white tabular-nums">
+          {t('specs.photoCount', { index: mobileIndex + 1, count: images.length })}
+        </span>
+      </div>
+
+      {/* Desktop : grille 2fr 1fr 1fr, coins extérieurs arrondis. */}
+      <div
+        className={cn(
+          'relative hidden h-[460px] gap-2 overflow-hidden rounded-xl md:grid',
+          thumbs.length >= 4 ? 'grid-cols-[2fr_1fr_1fr] grid-rows-2' : thumbs.length > 0 ? 'grid-cols-[2fr_1fr] grid-rows-2' : 'grid-cols-1',
+        )}
+      >
+        {photo(images[0], 0, 'row-span-2')}
+        {thumbs.map((src, i) => photo(src, i + 1, thumbs.length === 1 ? 'row-span-2' : ''))}
         {images.length > 1 && (
           <button
             type="button"
             onClick={() => setViewerIndex(0)}
-            className="flex items-center gap-2 justify-self-start rounded-lg border border-line bg-white px-3.5 py-2 text-sm font-medium text-ink hover:bg-mist md:hidden"
+            className="absolute right-4 bottom-4 flex items-center gap-2 rounded-lg border border-ink bg-white px-3.5 py-1.5 text-sm font-semibold text-ink shadow-sm hover:bg-mist"
           >
-            <Images className="size-4" strokeWidth={1.75} />
-            {t('property.seePhotos', { count: images.length })}
+            <Images aria-hidden="true" className="size-4" strokeWidth={1.75} />
+            {t('property.showAllPhotos')}
           </button>
         )}
       </div>
-      {images.length > 3 && (
-        <button
-          type="button"
-          onClick={() => setViewerIndex(0)}
-          className="mt-3 hidden items-center gap-2 rounded-lg border border-line bg-white px-3.5 py-2 text-sm font-medium text-ink hover:bg-mist md:inline-flex"
-        >
-          <Images className="size-4" strokeWidth={1.75} />
-          {t('property.seePhotos', { count: images.length })}
-        </button>
-      )}
+
       {viewerIndex !== null && (
         <GalleryViewer
           title={title}

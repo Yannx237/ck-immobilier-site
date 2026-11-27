@@ -29,7 +29,7 @@ export const Contact = () => {
 
       <Container className="grid gap-12 pt-10 pb-16 lg:grid-cols-12 lg:gap-16 lg:pt-14">
         <div className="lg:col-span-5">
-          <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{t('contact.title')}</h1>
+          <h1 className="text-3xl font-bold text-ink sm:text-4xl">{t('contact.title')}</h1>
           <p className="mt-3 max-w-[45ch] text-lg text-muted">{t('contact.intro')}</p>
 
           <ul className="mt-8 divide-y divide-line border-y border-line">
@@ -70,7 +70,7 @@ export const Contact = () => {
       </Container>
 
       <Section tone="mist">
-        <h2 className="text-2xl font-semibold tracking-tight text-ink sm:text-[28px]">{t('contact.faqTitle')}</h2>
+        <h2 className="text-2xl font-bold text-ink sm:text-[28px]">{t('contact.faqTitle')}</h2>
         <dl className="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-2">
           {faq.map((item) => (
             <div key={item.q}>

@@ -5,6 +5,7 @@ export type SortKey = 'recent' | 'price-asc' | 'price-desc';
 export interface CatalogFilters {
   type: ListingType | 'ALL';
   city: City | 'ALL';
+  category: string | 'ALL';
   maxPrice: number | null;
   query: string;
   exclusiveOnly: boolean;
@@ -14,6 +15,7 @@ export interface CatalogFilters {
 export const DEFAULT_FILTERS: CatalogFilters = {
   type: 'ALL',
   city: 'ALL',
+  category: 'ALL',
   maxPrice: null,
   query: '',
   exclusiveOnly: false,
@@ -37,6 +39,7 @@ export const filterProperties = (items: Property[], filters: CatalogFilters) => 
     (item) =>
       (filters.type === 'ALL' || item.listingType === filters.type) &&
       (filters.city === 'ALL' || item.city === filters.city) &&
+      (filters.category === 'ALL' || item.category === filters.category) &&
       (filters.maxPrice === null || item.price <= filters.maxPrice) &&
       (!filters.exclusiveOnly || item.isExclusive) &&
       (!query ||

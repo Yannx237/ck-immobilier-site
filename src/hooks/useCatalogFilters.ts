@@ -20,6 +20,7 @@ export const useCatalogFilters = () => {
     return {
       type: pick<ListingType | 'ALL'>(params.get('type'), ['ALL', ...LISTING_TYPES], 'ALL'),
       city: pick<City | 'ALL'>(params.get('city'), ['ALL', ...CITIES], 'ALL'),
+      category: params.get('category') || 'ALL',
       maxPrice: max > 0 ? max : null,
       query: params.get('q') ?? '',
       exclusiveOnly: params.get('exclusive') === '1',
@@ -35,6 +36,7 @@ export const useCatalogFilters = () => {
     const search = new URLSearchParams();
     if (next.type !== 'ALL') search.set('type', next.type);
     if (next.city !== 'ALL') search.set('city', next.city);
+    if (next.category !== 'ALL') search.set('category', next.category);
     if (next.maxPrice) search.set('max', String(next.maxPrice));
     if (next.query.trim()) search.set('q', next.query);
     if (next.exclusiveOnly) search.set('exclusive', '1');

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { PropertyCard } from '../components/property/PropertyCard';
 import { PropertyMap } from '../components/property/PropertyMap';
 import { CatalogFilters } from '../components/search/CatalogFilters';
+import { CategoryBar } from '../components/search/CategoryBar';
 import { ButtonAnchor } from '../components/ui/Button';
 import { Select } from '../components/ui/Field';
 import { Container } from '../components/ui/Layout';
@@ -36,10 +37,16 @@ export const Catalog = () => {
     <>
       <title>{`${t(`catalog.title_${filters.type}`)} — CK Immobilier`}</title>
 
+      <div className="border-b border-line">
+        <Container className="pt-3">
+          <CategoryBar />
+        </Container>
+      </div>
+
       <Container className="pt-8 pb-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            <h1 className="text-3xl font-bold text-ink sm:text-4xl">
               {t(`catalog.title_${filters.type}`)}
             </h1>
             <p className="mt-1 text-muted" aria-live="polite">
@@ -77,7 +84,7 @@ export const Catalog = () => {
         </div>
       </Container>
 
-      <div className="sticky top-[72px] z-20 border-y border-line bg-white/95 backdrop-blur">
+      <div className="sticky top-[72px] z-20 border-b border-line bg-white">
         <Container className="py-3">
           <CatalogFilters filters={filters} onChange={update} onReset={reset} isFiltered={isFiltered} />
         </Container>

@@ -13,3 +13,8 @@ export const formatShortAmount = (amount: number) => {
   if (amount >= 1_000) return `${fcfa.format(amount / 1_000)}k`;
   return fcfa.format(amount);
 };
+
+// Le franc CFA (XAF) est arrimé à l'euro à taux fixe : 1 € = 655,957 FCFA.
+export const XAF_PER_EUR = 655.957;
+export const formatEuro = (amountXaf: number) =>
+  new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(Math.round(amountXaf / XAF_PER_EUR)).replaceAll(NARROW_NBSP, NBSP);

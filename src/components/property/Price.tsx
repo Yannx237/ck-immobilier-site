@@ -13,7 +13,7 @@ const SIZES = {
 export const Price = ({ property, size = 'md' }: { property: Property; size?: keyof typeof SIZES }) => {
   const { t } = useTranslation();
   return (
-    <p className={cn('font-semibold tracking-tight text-ink tabular-nums', SIZES[size])}>
+    <p className={cn('font-bold text-ink tabular-nums', SIZES[size])}>
       {formatAmount(property.price)}
       <span className="ml-1 text-[0.6em] font-normal text-muted">
         FCFA{t(`price.${property.listingType}`)}

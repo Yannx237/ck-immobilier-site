@@ -4,6 +4,7 @@
     "rent": "Rent",
     "nights": "Guesthouse stays",
     "agency": "About us",
+    "gallery": "Gallery",
     "contact": "Contact",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -51,17 +52,26 @@
   },
   "home": {
     "metaTitle": "CK Immobilier SARL — Apartments, buildings and guesthouses in Cameroon",
-    "heroTitle": "Apartments, buildings and guesthouses in Douala, Yaoundé and the West region.",
-    "heroText": "We manage every listing in our catalogue ourselves. Viewings by appointment, land title checked before every sale.",
+    "heroTitle": "The land title is checked before you send a single franc.",
+    "heroText": "Apartments in Douala, a building and duplexes in Yaoundé, guesthouses on the road to the West. We manage every property ourselves and reply on WhatsApp, wherever you live.",
     "heroCaption": "CK Golf building, Yaoundé",
     "listingsTitle": "Available now",
     "listingsText": "Properties we manage ourselves, photographed on site.",
     "allListings": "Full catalogue",
     "visitTitle": "How a viewing works",
     "visitSteps": [
-      { "title": "Send us the listing you like on WhatsApp.", "text": "We confirm it is still available and answer your first questions." },
-      { "title": "We arrange the viewing on site, with you.", "text": "A member of the team meets you at the property." },
-      { "title": "When buying, you get the land documents before any deposit.", "text": "The land title has already been checked at the land registry." }
+      {
+        "title": "Send us the listing you like on WhatsApp.",
+        "text": "We confirm it is still available and answer your first questions."
+      },
+      {
+        "title": "We arrange the viewing on site, with you.",
+        "text": "A member of the team meets you at the property."
+      },
+      {
+        "title": "When buying, you get the land documents before any deposit.",
+        "text": "The land title has already been checked at the land registry."
+      }
     ],
     "visitPhotoAlt": "Illustrative property visit: an agent shows a residence to a couple",
     "askQuestion": "Ask a question",
@@ -69,21 +79,50 @@
     "mapText": "Three areas we know well: Douala, Yaoundé and the road to the West region.",
     "zoneCount_one": "{{count}} listing",
     "zoneCount_other": "{{count}} listings",
+    "zoneWest": "West region",
     "founderText": "We only rent and sell properties we have visited and whose papers we have checked.",
     "meetTeam": "About the agency",
     "readCharter": "Read our code of ethics",
     "projectTitle": "Let’s talk about your plans.",
     "projectText": "A city, a budget, a date: tell us what you’re looking for. Choose your project to message us on WhatsApp.",
     "projectOptions": {
-      "buy": { "title": "I want to buy", "text": "Find a property in Douala or Yaoundé" },
-      "rent": { "title": "I’m looking for a rental", "text": "An apartment or duplex to move into" },
-      "night": { "title": "I’d like to book a night", "text": "A room in Bamena or Bangou" }
+      "buy": {
+        "title": "I want to buy",
+        "text": "Find a property in Douala or Yaoundé"
+      },
+      "rent": {
+        "title": "I’m looking for a rental",
+        "text": "An apartment or duplex to move into"
+      },
+      "night": {
+        "title": "I’d like to book a night",
+        "text": "A room in Bamena or Bangou"
+      }
     },
     "projectMessages": {
       "buy": "Hello CK Immobilier, I would like to buy a property. Can you help with my search?",
       "rent": "Hello CK Immobilier, I’m looking for an apartment or duplex to rent. Can we discuss my needs?",
       "night": "Hello CK Immobilier, I would like to book a room at a CK guesthouse in Bamena or Bangou. What is your availability?"
-    }
+    },
+    "sealTitle": "Land title checked",
+    "sealText": "At the land registry, before the property goes on sale. You get a copy before any deposit.",
+    "proofTitle": "Buying from abroad? Here is how it works.",
+    "proofText": "You don't need to be in Cameroon to start: it all begins with a message, and you see the papers before you send any money.",
+    "proofPhotoAlt": "A CK Immobilier team member with a client in front of a building",
+    "zonesTitle": "Our listings, city by city",
+    "zonesText": "Douala, Yaoundé and the road to the West: three areas we know well.",
+    "zoneSee": "See listings in {{city}}",
+    "seeAll": "Show all",
+    "rowDouala": "Apartments in Douala",
+    "rowYaounde": "In Yaoundé, Golf district",
+    "rowOuest": "Nights on the road to the West",
+    "heroKicker": "Douala · Yaoundé · West",
+    "euroHint": "about €{{value}}",
+    "trustTitle": "The land title, checked for you",
+    "trustText": "Before listing a property for sale, we check the land title and the ownership certificate at the land registry. You receive the documents before any deposit.",
+    "trustCta": "Read our code of ethics",
+    "hostTitle": "Managed by Colbert Kouatcho",
+    "hostText": "Founder of CK Immobilier SARL. He knows every property in the catalogue and replies himself on WhatsApp, Monday to Saturday."
   },
   "catalog": {
     "metaTitle": "Catalogue — CK Immobilier",
@@ -148,7 +187,19 @@
     "notFoundCta": "See the catalogue",
     "closeGallery": "Close gallery",
     "previousPhoto": "Previous photo",
-    "nextPhoto": "Next photo"
+    "nextPhoto": "Next photo",
+    "highlightTitleSale": "Land title checked",
+    "highlightTextSale": "Verified at the land registry before the property went on sale.",
+    "highlightTitleDirect": "Managed directly by the agency",
+    "highlightTextDirect": "No middleman between you and the property.",
+    "highlightTitleReply": "Reply within 24 h",
+    "highlightTextReply": "On WhatsApp, Monday to Saturday.",
+    "hostedBy": "Managed by {{name}}",
+    "showAllPhotos": "Show all photos",
+    "share": "Share",
+    "save": "Save",
+    "saved": "Saved",
+    "copied": "Link copied"
   },
   "contact": {
     "metaTitle": "Contact — CK Immobilier",
@@ -159,8 +210,14 @@
     "emailLabel": "Email",
     "officesLabel": "Our offices",
     "offices": [
-      { "city": "Yaoundé", "address": "Carrefour Golf" },
-      { "city": "Douala", "address": "Carrefour Bassong, Logpom — PO Box 15387" }
+      {
+        "city": "Yaoundé",
+        "address": "Carrefour Golf"
+      },
+      {
+        "city": "Douala",
+        "address": "Carrefour Bassong, Logpom — PO Box 15387"
+      }
     ],
     "formTitle": "Send a request",
     "name": "Full name",
@@ -194,10 +251,22 @@
     "messageIntro": "Hello CK Immobilier,",
     "faqTitle": "Frequently asked questions",
     "faq": [
-      { "q": "How does a viewing work?", "a": "Send us the listing reference on WhatsApp. We confirm it is available, then set a time to meet you on site." },
-      { "q": "Are land titles checked?", "a": "Yes. We never list a property for sale before checking the land title and ownership certificate at the land registry." },
-      { "q": "How do I book a guesthouse night?", "a": "On WhatsApp or by phone: tell us the guesthouse (Bamena or Bangou), your dates and the room type." },
-      { "q": "Can I list my property with you?", "a": "Yes, for sale or rent. Send us the address and a few photos and we will call you back." }
+      {
+        "q": "How does a viewing work?",
+        "a": "Send us the listing reference on WhatsApp. We confirm it is available, then set a time to meet you on site."
+      },
+      {
+        "q": "Are land titles checked?",
+        "a": "Yes. We never list a property for sale before checking the land title and ownership certificate at the land registry."
+      },
+      {
+        "q": "How do I book a guesthouse night?",
+        "a": "On WhatsApp or by phone: tell us the guesthouse (Bamena or Bangou), your dates and the room type."
+      },
+      {
+        "q": "Can I list my property with you?",
+        "a": "Yes, for sale or rent. Send us the address and a few photos and we will call you back."
+      }
     ]
   },
   "agency": {
@@ -208,9 +277,18 @@
     "founderBio": "Over 15 years of experience in property management and land title security in Cameroon.",
     "servicesTitle": "What we do",
     "services": [
-      { "title": "Selling buildings and apartments", "text": "We check the land title at the land registry before publishing a listing. You get the documents before any deposit." },
-      { "title": "Apartment rentals", "text": "Air-conditioned apartments in Douala and duplexes in Yaoundé, managed by the agency. One contact person from viewing to key handover." },
-      { "title": "Guesthouse hospitality and stays", "text": "At the CK guesthouses in Bamena and Bangou, we welcome you for overnight stays and stopovers on the road to the West. Rooms by the night, parking and 24-hour security." }
+      {
+        "title": "Selling buildings and apartments",
+        "text": "We check the land title at the land registry before publishing a listing. You get the documents before any deposit."
+      },
+      {
+        "title": "Apartment rentals",
+        "text": "Air-conditioned apartments in Douala and duplexes in Yaoundé, managed by the agency. One contact person from viewing to key handover."
+      },
+      {
+        "title": "Guesthouse hospitality and stays",
+        "text": "At the CK guesthouses in Bamena and Bangou, we welcome you for overnight stays and stopovers on the road to the West. Rooms by the night, parking and 24-hour security."
+      }
     ],
     "serviceCta0": "View properties for sale",
     "serviceCta1": "Find a rental",
@@ -226,14 +304,28 @@
     "entrustTitle": "Have a property to list?",
     "entrustText": "For sale or rent: send us the address and a few photos, and we will call you back.",
     "entrustCta": "Talk to us on WhatsApp",
-    "entrustMessage": "Hello CK Immobilier, I would like to list a property with you. Address: "
+    "entrustMessage": "Hello CK Immobilier, I would like to list a property with you. Address: ",
+    "team": {
+      "title": "The team on the ground",
+      "text": "They visit the properties, go with you to viewings and follow each file until the keys are handed over.",
+      "portraitAlt": "Portrait: {{role}}",
+      "roles": {
+        "sales": "Sales advisor, Yaoundé",
+        "rentals": "Rentals advisor, Douala",
+        "viewings": "Viewings coordinator",
+        "guesthouses": "Guesthouse manager, West region",
+        "landFiles": "Land title files",
+        "clients": "Front desk and client care"
+      }
+    }
   },
   "footer": {
     "tagline": "Sales, rentals and guesthouse stays in Douala, Yaoundé and the West region.",
     "legal": "Legal notice",
     "privacy": "Privacy",
     "ethics": "Code of ethics",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "navTitle": "Navigation"
   },
   "mobileBar": {
     "label": "Contact the agency"
@@ -252,11 +344,43 @@
       "title": "Legal notice",
       "intro": "Legal information about CK Immobilier SARL.",
       "sections": [
-        { "title": "Company", "items": ["Company name: CK IMMOBILIER SARL", "Legal form: limited liability company under Cameroonian law", "Licence: registered with the Ministry of Housing and Urban Development (MINHDU) as a licensed real estate agent", "Postal address: PO Box 15387 Douala, Cameroon", "Business: real estate transactions, rental management, land advisory"] },
-        { "title": "Offices", "items": ["Yaoundé: Carrefour Golf", "Douala: Carrefour Bassong, Logpom"] },
-        { "title": "Contact and publication", "items": ["Publication director: management of CK Immobilier SARL", "Phone: +237 678 38 68 75 / +237 656 24 20 81", "Email: contact@ck-immobilier.cm"] },
-        { "title": "Intellectual property", "items": ["The logo, texts and photographs on this website belong to CK Immobilier SARL or are used with permission. Reproduction without written consent is prohibited."] },
-        { "title": "Listings", "items": ["Listings marked \"CK exclusive\" are covered by a signed mandate and a land title check at the relevant land registry."] }
+        {
+          "title": "Company",
+          "items": [
+            "Company name: CK IMMOBILIER SARL",
+            "Legal form: limited liability company under Cameroonian law",
+            "Licence: registered with the Ministry of Housing and Urban Development (MINHDU) as a licensed real estate agent",
+            "Postal address: PO Box 15387 Douala, Cameroon",
+            "Business: real estate transactions, rental management, land advisory"
+          ]
+        },
+        {
+          "title": "Offices",
+          "items": [
+            "Yaoundé: Carrefour Golf",
+            "Douala: Carrefour Bassong, Logpom"
+          ]
+        },
+        {
+          "title": "Contact and publication",
+          "items": [
+            "Publication director: management of CK Immobilier SARL",
+            "Phone: +237 678 38 68 75 / +237 656 24 20 81",
+            "Email: contact@ck-immobilier.cm"
+          ]
+        },
+        {
+          "title": "Intellectual property",
+          "items": [
+            "The logo, texts and photographs on this website belong to CK Immobilier SARL or are used with permission. Reproduction without written consent is prohibited."
+          ]
+        },
+        {
+          "title": "Listings",
+          "items": [
+            "Listings marked \"CK exclusive\" are covered by a signed mandate and a land title check at the relevant land registry."
+          ]
+        }
       ]
     },
     "privacy": {
@@ -264,11 +388,38 @@
       "title": "Privacy policy",
       "intro": "What we do with the information you send us.",
       "sections": [
-        { "title": "Data we collect", "items": ["When you contact us (form, WhatsApp, phone or email), we receive your name, your number, possibly your email and your search criteria."] },
-        { "title": "How we use it", "items": ["This information is only used to handle your request.", "It is never sold or shared with third parties.", "It is kept only as long as needed to follow up on your request."] },
-        { "title": "Confidential transactions", "items": ["The identity of our buyers and sellers is never shared without their consent."] },
-        { "title": "Your rights", "items": ["You can ask to access, correct or delete your data by writing to contact@ck-immobilier.cm or to PO Box 15387 Douala."] },
-        { "title": "Analytics", "items": ["This website uses Vercel Analytics to count visits anonymously, without advertising cookies."] }
+        {
+          "title": "Data we collect",
+          "items": [
+            "When you contact us (form, WhatsApp, phone or email), we receive your name, your number, possibly your email and your search criteria."
+          ]
+        },
+        {
+          "title": "How we use it",
+          "items": [
+            "This information is only used to handle your request.",
+            "It is never sold or shared with third parties.",
+            "It is kept only as long as needed to follow up on your request."
+          ]
+        },
+        {
+          "title": "Confidential transactions",
+          "items": [
+            "The identity of our buyers and sellers is never shared without their consent."
+          ]
+        },
+        {
+          "title": "Your rights",
+          "items": [
+            "You can ask to access, correct or delete your data by writing to contact@ck-immobilier.cm or to PO Box 15387 Douala."
+          ]
+        },
+        {
+          "title": "Analytics",
+          "items": [
+            "This website uses Vercel Analytics to count visits anonymously, without advertising cookies."
+          ]
+        }
       ]
     },
     "ethics": {
@@ -276,10 +427,89 @@
       "title": "Code of ethics",
       "intro": "The rules we follow on every transaction.",
       "sections": [
-        { "title": "Land title checks", "items": ["We never market a property without checking the land title, a recent ownership certificate and transfer rights, in line with MINHDU rules."] },
-        { "title": "Direct mandate", "items": ["\"CK exclusive\" listings are managed under a direct mandate, with no extra middleman. The price shown is the one agreed with the owner."] },
-        { "title": "Support", "items": ["One contact person from first contact to signature at the notary.", "Offices in Yaoundé (Carrefour Golf) and Douala (Logpom).", "Discretion and neutrality when negotiating the price."] }
+        {
+          "title": "Land title checks",
+          "items": [
+            "We never market a property without checking the land title, a recent ownership certificate and transfer rights, in line with MINHDU rules."
+          ]
+        },
+        {
+          "title": "Direct mandate",
+          "items": [
+            "\"CK exclusive\" listings are managed under a direct mandate, with no extra middleman. The price shown is the one agreed with the owner."
+          ]
+        },
+        {
+          "title": "Support",
+          "items": [
+            "One contact person from first contact to signature at the notary.",
+            "Offices in Yaoundé (Carrefour Golf) and Douala (Logpom).",
+            "Discretion and neutrality when negotiating the price."
+          ]
+        }
       ]
+    }
+  },
+  "map": {
+    "approximateLocation": "Approximate location"
+  },
+  "favorites": {
+    "add": "Save to favourites",
+    "remove": "Remove from favourites",
+    "title": "Your favourites"
+  },
+  "priceUnit": {
+    "SALE": "",
+    "RENT": "per month",
+    "NIGHT": "per night"
+  },
+  "categories": {
+    "label": "Property categories",
+    "tout": "All",
+    "appartement": "Apartments",
+    "immeuble": "Buildings",
+    "duplex": "Duplexes",
+    "auberge": "Guesthouses",
+    "vente": "For sale",
+    "nuit": "Per night",
+    "douala": "Douala",
+    "yaounde": "Yaoundé",
+    "ouest": "West"
+  },
+  "searchPill": {
+    "where": "Where",
+    "anywhere": "All cities",
+    "what": "Plan",
+    "anyType": "Buy, rent, stay",
+    "budget": "Budget",
+    "anyBudget": "Any",
+    "submit": "Search"
+  },
+  "offices": {
+    "title": "Our offices",
+    "text": "CK Immobilier's head office is in Yaoundé, in the Messa district. You can drop by to meet the team or look at a property's documents.",
+    "hqLabel": "Head office",
+    "hqAddress": "Yaoundé-Messa, PO Box 3335",
+    "approvalLabel": "Licensed property developer",
+    "approval": "Licence no. 0032/MINDUH/SG/DIEPI of 18 July 2013",
+    "gateAlt": "Front and gate of the CK Immobilier head office in Yaoundé-Messa",
+    "entranceAlt": "Entrance to the CK Immobilier offices",
+    "signAlt": "CK Immobilier SARL sign, head office"
+  },
+  "gallery": {
+    "metaTitle": "Gallery — the CK Immobilier team on the ground",
+    "title": "Gallery",
+    "intro": "The team at the Yaoundé office and on the ground, in the properties we offer in Douala, Yaoundé and on the road to the West.",
+    "groupCaption": "The whole team in the head office courtyard, Yaoundé-Messa",
+    "fieldTitle": "On the ground",
+    "fieldText": "Viewings, inventories, handing over keys: the team visits every property before offering it to you.",
+    "scenes": {
+      "golf": "Inspecting the building before it goes on sale",
+      "logpom": "Opening the gate for a viewing",
+      "salon": "Photographing a duplex bedroom for the listing",
+      "cuisine": "Kitchen inventory before a rental",
+      "bangou": "Stopping by the Bangou guesthouse",
+      "bamena": "Catching up with the Bamena guesthouse team"
     }
   }
 }

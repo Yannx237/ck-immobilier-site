@@ -115,7 +115,7 @@ export const ContactForm = () => {
 
   return (
     <form onSubmit={submit} noValidate className="space-y-5">
-      <h2 className="text-xl font-semibold tracking-tight text-ink">{t('contact.formTitle')}</h2>
+      <h2 className="text-xl font-bold text-ink">{t('contact.formTitle')}</h2>
 
       <Field id="contact-name" label={t('contact.name')} error={errors.name}>
         <TextInput

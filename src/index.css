@@ -1,20 +1,25 @@
 @import "tailwindcss";
 
-/* Tokens du design (voir DESIGN.md) : blanc, encre bleu nuit, un seul accent cobalt. */
+/* Tokens du design (voir DESIGN.md) : grammaire d'Airbnb (blanc, gris neutres, photos arrondies)
+   avec le bleu cobalt de CK comme seul accent. */
 @theme {
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Figtree", ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #0e1b33;
-  --color-muted: #5a6478;
-  --color-mist: #f3f6fa;
-  --color-line: #e3e8ef;
+  --color-ink: #222222;
+  --color-muted: #6a6a6a;
+  --color-mist: #f7f7f7;
+  --color-line: #dddddd;
   --color-cobalt: #1747b5;
   --color-cobalt-dark: #123a94;
+  --color-cobalt-deep: #0f2c75;
   --color-cobalt-tint: #e8eefb;
   --color-whatsapp: #1faf5a;
   --color-whatsapp-dark: #17914a;
 
-  --shadow-soft: 0 20px 40px -20px rgb(14 27 51 / 0.18);
+  --shadow-soft: 0 6px 16px rgb(0 0 0 / 0.12);
+  --shadow-pill: 0 3px 12px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.08);
+  --ease-ck: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @layer base {
@@ -24,7 +29,14 @@
 
   body {
     @apply bg-white font-sans text-ink antialiased;
-    font-feature-settings: "ss01";
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
   }
 
   ::selection {
@@ -35,6 +47,18 @@
     @apply outline-2 outline-offset-2 outline-cobalt;
   }
 }
+
+/* Moment d'entrée unique de l'accueil : la photo se découvre, puis le sceau du titre foncier se pose. */
+@keyframes hero-reveal {
+  from { clip-path: inset(6% 6% 6% 6% round 28px); transform: scale(1.04); }
+  to { clip-path: inset(0 0 0 0 round 16px); transform: scale(1); }
+}
+@keyframes seal-in {
+  from { opacity: 0; transform: translateY(18px) rotate(-2deg); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0) rotate(0); filter: blur(0); }
+}
+.hero-photo { animation: hero-reveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-seal { animation: seal-in 0.8s 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -78,4 +102,12 @@
 .mapboxgl-ctrl-attrib {
   font-family: var(--font-sans);
   font-size: 10px;
+}
+
+/* Rangées et carrousels qui défilent horizontalement, sans barre visible. */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }

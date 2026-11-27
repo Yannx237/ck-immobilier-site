@@ -4,6 +4,7 @@
     "rent": "Louer",
     "nights": "Nuits en auberge",
     "agency": "L'agence",
+    "gallery": "Galerie",
     "contact": "Contact",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
@@ -51,17 +52,26 @@
   },
   "home": {
     "metaTitle": "CK Immobilier SARL — Appartements, immeubles et auberges au Cameroun",
-    "heroTitle": "Appartements, immeubles et auberges à Douala, Yaoundé et dans l'Ouest.",
-    "heroText": "Nous gérons directement chaque bien de notre catalogue. Visites sur rendez-vous, titre foncier contrôlé avant chaque vente.",
+    "heroTitle": "Le titre foncier est contrôlé avant votre premier franc.",
+    "heroText": "Appartements à Douala, immeuble et duplex à Yaoundé, auberges sur la route de l'Ouest. Nous gérons chaque bien en direct et nous répondons sur WhatsApp, où que vous soyez.",
     "heroCaption": "Immeuble CK Golf, Yaoundé",
     "listingsTitle": "Disponibles en ce moment",
     "listingsText": "Des biens que nous gérons nous-mêmes, photographiés sur place.",
     "allListings": "Tout le catalogue",
     "visitTitle": "Comment se passe une visite",
     "visitSteps": [
-      { "title": "Vous nous écrivez sur WhatsApp avec le bien qui vous intéresse.", "text": "On confirme qu'il est toujours disponible et on répond à vos premières questions." },
-      { "title": "On organise la visite sur place, avec vous.", "text": "Un membre de l'équipe vous attend à l'adresse du bien." },
-      { "title": "Pour un achat, vous recevez les documents fonciers avant toute avance.", "text": "Le titre foncier a déjà été contrôlé à la conservation foncière." }
+      {
+        "title": "Vous nous écrivez sur WhatsApp avec le bien qui vous intéresse.",
+        "text": "On confirme qu'il est toujours disponible et on répond à vos premières questions."
+      },
+      {
+        "title": "On organise la visite sur place, avec vous.",
+        "text": "Un membre de l'équipe vous attend à l'adresse du bien."
+      },
+      {
+        "title": "Pour un achat, vous recevez les documents fonciers avant toute avance.",
+        "text": "Le titre foncier a déjà été contrôlé à la conservation foncière."
+      }
     ],
     "visitPhotoAlt": "Illustration d’une visite immobilière : un agent présente une résidence à un couple",
     "askQuestion": "Poser une question",
@@ -69,21 +79,50 @@
     "mapText": "Trois zones que nous connaissons bien : Douala, Yaoundé et la route de l'Ouest.",
     "zoneCount_one": "{{count}} bien",
     "zoneCount_other": "{{count}} biens",
+    "zoneWest": "Route de l'Ouest",
     "founderText": "Nous louons et vendons uniquement des biens que nous avons visités et dont nous avons vérifié les papiers.",
     "meetTeam": "Découvrir l'agence",
     "readCharter": "Lire notre charte éthique",
     "projectTitle": "Parlons de votre projet.",
     "projectText": "Une ville, un budget, une date : dites-nous ce que vous cherchez. Choisissez votre projet pour nous écrire sur WhatsApp.",
     "projectOptions": {
-      "buy": { "title": "Je souhaite acheter", "text": "Trouver un bien à Douala ou Yaoundé" },
-      "rent": { "title": "Je cherche une location", "text": "Un appartement ou un duplex pour m’installer" },
-      "night": { "title": "Je réserve une nuit", "text": "Une chambre à Bamena ou Bangou" }
+      "buy": {
+        "title": "Je souhaite acheter",
+        "text": "Trouver un bien à Douala ou Yaoundé"
+      },
+      "rent": {
+        "title": "Je cherche une location",
+        "text": "Un appartement ou un duplex pour m’installer"
+      },
+      "night": {
+        "title": "Je réserve une nuit",
+        "text": "Une chambre à Bamena ou Bangou"
+      }
     },
     "projectMessages": {
       "buy": "Bonjour CK Immobilier, je souhaite acheter un bien. Pouvez-vous m’accompagner dans ma recherche ?",
       "rent": "Bonjour CK Immobilier, je cherche un appartement ou un duplex à louer. Pouvons-nous en discuter ?",
       "night": "Bonjour CK Immobilier, je souhaite réserver une chambre dans une auberge CK à Bamena ou Bangou. Quelles sont vos disponibilités ?"
-    }
+    },
+    "sealTitle": "Titre foncier contrôlé",
+    "sealText": "À la conservation foncière, avant la mise en vente. La copie vous est remise avant toute avance.",
+    "proofTitle": "Vous achetez depuis l'étranger ? Voici comment ça se passe.",
+    "proofText": "Pas besoin d'être au Cameroun pour commencer : tout part d'un message, et vous voyez les papiers avant d'envoyer de l'argent.",
+    "proofPhotoAlt": "Un membre de l'équipe CK Immobilier avec un client devant un immeuble",
+    "zonesTitle": "Nos biens, ville par ville",
+    "zonesText": "Douala, Yaoundé et la route de l'Ouest : trois zones que nous connaissons bien.",
+    "zoneSee": "Voir les biens à {{city}}",
+    "seeAll": "Tout voir",
+    "rowDouala": "Appartements à Douala",
+    "rowYaounde": "À Yaoundé, quartier du Golf",
+    "rowOuest": "Nuits sur la route de l'Ouest",
+    "heroKicker": "Douala · Yaoundé · Ouest",
+    "euroHint": "environ {{value}} €",
+    "trustTitle": "Le titre foncier, contrôlé pour vous",
+    "trustText": "Avant de mettre un bien en vente, nous vérifions le titre foncier et le certificat de propriété à la conservation foncière. Vous recevez les documents avant toute avance d'argent.",
+    "trustCta": "Lire notre charte éthique",
+    "hostTitle": "Géré par Colbert Kouatcho",
+    "hostText": "Fondateur de CK Immobilier SARL. Il connaît chaque bien du catalogue et répond lui-même sur WhatsApp, du lundi au samedi."
   },
   "catalog": {
     "metaTitle": "Catalogue — CK Immobilier",
@@ -148,7 +187,19 @@
     "notFoundCta": "Voir le catalogue",
     "closeGallery": "Fermer la galerie",
     "previousPhoto": "Photo précédente",
-    "nextPhoto": "Photo suivante"
+    "nextPhoto": "Photo suivante",
+    "highlightTitleSale": "Titre foncier contrôlé",
+    "highlightTextSale": "Vérifié à la conservation foncière avant la mise en vente.",
+    "highlightTitleDirect": "Géré en direct par l'agence",
+    "highlightTextDirect": "Pas d'intermédiaire entre vous et le bien.",
+    "highlightTitleReply": "Réponse sous 24 h",
+    "highlightTextReply": "Sur WhatsApp, du lundi au samedi.",
+    "hostedBy": "Géré par {{name}}",
+    "showAllPhotos": "Afficher toutes les photos",
+    "share": "Partager",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "copied": "Lien copié"
   },
   "contact": {
     "metaTitle": "Contact — CK Immobilier",
@@ -159,8 +210,14 @@
     "emailLabel": "Email",
     "officesLabel": "Nos bureaux",
     "offices": [
-      { "city": "Yaoundé", "address": "Carrefour Golf" },
-      { "city": "Douala", "address": "Carrefour Bassong, Logpom — BP 15387" }
+      {
+        "city": "Yaoundé",
+        "address": "Carrefour Golf"
+      },
+      {
+        "city": "Douala",
+        "address": "Carrefour Bassong, Logpom — BP 15387"
+      }
     ],
     "formTitle": "Envoyer une demande",
     "name": "Nom et prénom",
@@ -194,10 +251,22 @@
     "messageIntro": "Bonjour CK Immobilier,",
     "faqTitle": "Questions fréquentes",
     "faq": [
-      { "q": "Comment se passe une visite ?", "a": "Écrivez-nous sur WhatsApp avec la référence du bien. On confirme sa disponibilité, puis on fixe un rendez-vous sur place avec vous." },
-      { "q": "Les titres fonciers sont-ils vérifiés ?", "a": "Oui. Nous ne mettons aucun bien en vente sans avoir contrôlé le titre foncier et le certificat de propriété auprès de la conservation foncière." },
-      { "q": "Comment réserver une nuit en auberge ?", "a": "Par WhatsApp ou par téléphone, en indiquant l'auberge (Bamena ou Bangou), vos dates et le type de chambre." },
-      { "q": "Puis-je vous confier un bien ?", "a": "Oui, pour la vente ou la location. Envoyez-nous l'adresse et quelques photos, on vous rappelle pour en parler." }
+      {
+        "q": "Comment se passe une visite ?",
+        "a": "Écrivez-nous sur WhatsApp avec la référence du bien. On confirme sa disponibilité, puis on fixe un rendez-vous sur place avec vous."
+      },
+      {
+        "q": "Les titres fonciers sont-ils vérifiés ?",
+        "a": "Oui. Nous ne mettons aucun bien en vente sans avoir contrôlé le titre foncier et le certificat de propriété auprès de la conservation foncière."
+      },
+      {
+        "q": "Comment réserver une nuit en auberge ?",
+        "a": "Par WhatsApp ou par téléphone, en indiquant l'auberge (Bamena ou Bangou), vos dates et le type de chambre."
+      },
+      {
+        "q": "Puis-je vous confier un bien ?",
+        "a": "Oui, pour la vente ou la location. Envoyez-nous l'adresse et quelques photos, on vous rappelle pour en parler."
+      }
     ]
   },
   "agency": {
@@ -208,9 +277,18 @@
     "founderBio": "Plus de 15 ans d'expérience dans la gestion immobilière et la sécurisation foncière au Cameroun.",
     "servicesTitle": "Ce que nous faisons",
     "services": [
-      { "title": "Vente d'immeubles et d'appartements", "text": "Nous contrôlons le titre foncier à la conservation foncière avant de publier une annonce. Vous recevez les documents avant toute avance d'argent." },
-      { "title": "Location d'appartements", "text": "Appartements climatisés à Douala et duplex à Yaoundé, gérés par l'agence. Un seul interlocuteur, de la visite à la remise des clés." },
-      { "title": "Accueil et séjours en auberge", "text": "Dans les auberges CK à Bamena et Bangou, nous vous accueillons pour vos nuits et vos étapes sur la route de l'Ouest. Des chambres à la nuit, un parking et une surveillance 24 h/24." }
+      {
+        "title": "Vente d'immeubles et d'appartements",
+        "text": "Nous contrôlons le titre foncier à la conservation foncière avant de publier une annonce. Vous recevez les documents avant toute avance d'argent."
+      },
+      {
+        "title": "Location d'appartements",
+        "text": "Appartements climatisés à Douala et duplex à Yaoundé, gérés par l'agence. Un seul interlocuteur, de la visite à la remise des clés."
+      },
+      {
+        "title": "Accueil et séjours en auberge",
+        "text": "Dans les auberges CK à Bamena et Bangou, nous vous accueillons pour vos nuits et vos étapes sur la route de l'Ouest. Des chambres à la nuit, un parking et une surveillance 24 h/24."
+      }
     ],
     "serviceCta0": "Voir les biens à vendre",
     "serviceCta1": "Trouver une location",
@@ -226,14 +304,28 @@
     "entrustTitle": "Vous avez un bien à confier ?",
     "entrustText": "Vente ou location : envoyez-nous l'adresse et quelques photos, on vous rappelle.",
     "entrustCta": "En parler sur WhatsApp",
-    "entrustMessage": "Bonjour CK Immobilier, j'aimerais vous confier un bien. Adresse : "
+    "entrustMessage": "Bonjour CK Immobilier, j'aimerais vous confier un bien. Adresse : ",
+    "team": {
+      "title": "L'équipe sur le terrain",
+      "text": "Elle visite les biens, accompagne vos visites et suit chaque dossier jusqu'à la remise des clés.",
+      "portraitAlt": "Portrait : {{role}}",
+      "roles": {
+        "sales": "Conseiller vente, Yaoundé",
+        "rentals": "Conseillère location, Douala",
+        "viewings": "Chargé des visites",
+        "guesthouses": "Gestionnaire des auberges, Ouest",
+        "landFiles": "Suivi des dossiers fonciers",
+        "clients": "Accueil et relation clients"
+      }
+    }
   },
   "footer": {
     "tagline": "Vente, location et nuits en auberge à Douala, Yaoundé et dans l'Ouest.",
     "legal": "Mentions légales",
     "privacy": "Confidentialité",
     "ethics": "Charte éthique",
-    "rights": "Tous droits réservés."
+    "rights": "Tous droits réservés.",
+    "navTitle": "Navigation"
   },
   "mobileBar": {
     "label": "Contacter l'agence"
@@ -252,11 +344,43 @@
       "title": "Mentions légales",
       "intro": "Informations légales relatives à la société CK Immobilier SARL.",
       "sections": [
-        { "title": "Société", "items": ["Raison sociale : CK IMMOBILIER SARL", "Forme juridique : société à responsabilité limitée de droit camerounais", "Agrément : inscrite au tableau des agents et promoteurs immobiliers agréés par le ministère de l'Habitat et du Développement urbain (MINHDU)", "Boîte postale : BP 15387 Douala, Cameroun", "Activité : transaction immobilière, gestion locative, conseil foncier"] },
-        { "title": "Bureaux", "items": ["Yaoundé : Carrefour Golf", "Douala : Carrefour Bassong, Logpom"] },
-        { "title": "Contact et direction de la publication", "items": ["Directeur de la publication : direction générale de CK Immobilier SARL", "Téléphone : +237 678 38 68 75 / +237 656 24 20 81", "Email : contact@ck-immobilier.cm"] },
-        { "title": "Propriété intellectuelle", "items": ["Le logo, les textes et les photographies de ce site appartiennent à CK Immobilier SARL ou sont utilisés avec autorisation. Toute reproduction sans accord écrit est interdite."] },
-        { "title": "Annonces", "items": ["Les biens marqués « Exclusivité CK » font l'objet d'un mandat signé et d'une vérification du titre foncier auprès de la conservation foncière compétente."] }
+        {
+          "title": "Société",
+          "items": [
+            "Raison sociale : CK IMMOBILIER SARL",
+            "Forme juridique : société à responsabilité limitée de droit camerounais",
+            "Agrément : inscrite au tableau des agents et promoteurs immobiliers agréés par le ministère de l'Habitat et du Développement urbain (MINHDU)",
+            "Boîte postale : BP 15387 Douala, Cameroun",
+            "Activité : transaction immobilière, gestion locative, conseil foncier"
+          ]
+        },
+        {
+          "title": "Bureaux",
+          "items": [
+            "Yaoundé : Carrefour Golf",
+            "Douala : Carrefour Bassong, Logpom"
+          ]
+        },
+        {
+          "title": "Contact et direction de la publication",
+          "items": [
+            "Directeur de la publication : direction générale de CK Immobilier SARL",
+            "Téléphone : +237 678 38 68 75 / +237 656 24 20 81",
+            "Email : contact@ck-immobilier.cm"
+          ]
+        },
+        {
+          "title": "Propriété intellectuelle",
+          "items": [
+            "Le logo, les textes et les photographies de ce site appartiennent à CK Immobilier SARL ou sont utilisés avec autorisation. Toute reproduction sans accord écrit est interdite."
+          ]
+        },
+        {
+          "title": "Annonces",
+          "items": [
+            "Les biens marqués « Exclusivité CK » font l'objet d'un mandat signé et d'une vérification du titre foncier auprès de la conservation foncière compétente."
+          ]
+        }
       ]
     },
     "privacy": {
@@ -264,11 +388,38 @@
       "title": "Politique de confidentialité",
       "intro": "Ce que nous faisons des informations que vous nous transmettez.",
       "sections": [
-        { "title": "Données collectées", "items": ["Lorsque vous nous écrivez (formulaire, WhatsApp, téléphone ou email), nous recevons votre nom, votre numéro, éventuellement votre email et les critères de votre recherche."] },
-        { "title": "Utilisation", "items": ["Ces informations servent uniquement à traiter votre demande.", "Elles ne sont ni vendues ni cédées à des tiers.", "Elles sont conservées le temps nécessaire au suivi de votre projet."] },
-        { "title": "Confidentialité des transactions", "items": ["L'identité de nos clients acheteurs et vendeurs n'est communiquée à personne sans leur accord."] },
-        { "title": "Vos droits", "items": ["Vous pouvez demander à consulter, corriger ou supprimer vos données en écrivant à contact@ck-immobilier.cm ou par courrier à BP 15387 Douala."] },
-        { "title": "Mesure d'audience", "items": ["Le site utilise Vercel Analytics pour compter les visites de façon anonyme, sans cookie publicitaire."] }
+        {
+          "title": "Données collectées",
+          "items": [
+            "Lorsque vous nous écrivez (formulaire, WhatsApp, téléphone ou email), nous recevons votre nom, votre numéro, éventuellement votre email et les critères de votre recherche."
+          ]
+        },
+        {
+          "title": "Utilisation",
+          "items": [
+            "Ces informations servent uniquement à traiter votre demande.",
+            "Elles ne sont ni vendues ni cédées à des tiers.",
+            "Elles sont conservées le temps nécessaire au suivi de votre projet."
+          ]
+        },
+        {
+          "title": "Confidentialité des transactions",
+          "items": [
+            "L'identité de nos clients acheteurs et vendeurs n'est communiquée à personne sans leur accord."
+          ]
+        },
+        {
+          "title": "Vos droits",
+          "items": [
+            "Vous pouvez demander à consulter, corriger ou supprimer vos données en écrivant à contact@ck-immobilier.cm ou par courrier à BP 15387 Douala."
+          ]
+        },
+        {
+          "title": "Mesure d'audience",
+          "items": [
+            "Le site utilise Vercel Analytics pour compter les visites de façon anonyme, sans cookie publicitaire."
+          ]
+        }
       ]
     },
     "ethics": {
@@ -276,10 +427,89 @@
       "title": "Charte éthique",
       "intro": "Les règles que nous appliquons à chaque transaction.",
       "sections": [
-        { "title": "Vérification foncière", "items": ["Nous ne commercialisons aucun bien sans avoir contrôlé le titre foncier, un certificat de propriété récent et les droits de mutation, conformément aux règles du MINHDU."] },
-        { "title": "Mandat direct", "items": ["Les biens « Exclusivité CK » sont gérés sous mandat direct, sans intermédiaire supplémentaire. Le prix affiché est celui convenu avec le propriétaire."] },
-        { "title": "Accompagnement", "items": ["Un seul interlocuteur du premier contact jusqu'à la signature chez le notaire.", "Une présence à Yaoundé (Carrefour Golf) et à Douala (Logpom).", "Discrétion et neutralité dans la négociation du prix."] }
+        {
+          "title": "Vérification foncière",
+          "items": [
+            "Nous ne commercialisons aucun bien sans avoir contrôlé le titre foncier, un certificat de propriété récent et les droits de mutation, conformément aux règles du MINHDU."
+          ]
+        },
+        {
+          "title": "Mandat direct",
+          "items": [
+            "Les biens « Exclusivité CK » sont gérés sous mandat direct, sans intermédiaire supplémentaire. Le prix affiché est celui convenu avec le propriétaire."
+          ]
+        },
+        {
+          "title": "Accompagnement",
+          "items": [
+            "Un seul interlocuteur du premier contact jusqu'à la signature chez le notaire.",
+            "Une présence à Yaoundé (Carrefour Golf) et à Douala (Logpom).",
+            "Discrétion et neutralité dans la négociation du prix."
+          ]
+        }
       ]
+    }
+  },
+  "map": {
+    "approximateLocation": "Emplacement approximatif"
+  },
+  "favorites": {
+    "add": "Ajouter aux favoris",
+    "remove": "Retirer des favoris",
+    "title": "Vos favoris"
+  },
+  "priceUnit": {
+    "SALE": "",
+    "RENT": "par mois",
+    "NIGHT": "par nuit"
+  },
+  "categories": {
+    "label": "Catégories de biens",
+    "tout": "Tout",
+    "appartement": "Appartements",
+    "immeuble": "Immeubles",
+    "duplex": "Duplex",
+    "auberge": "Auberges",
+    "vente": "À vendre",
+    "nuit": "Par nuit",
+    "douala": "Douala",
+    "yaounde": "Yaoundé",
+    "ouest": "Ouest"
+  },
+  "searchPill": {
+    "where": "Où",
+    "anywhere": "Toutes les villes",
+    "what": "Projet",
+    "anyType": "Acheter, louer, nuit",
+    "budget": "Budget",
+    "anyBudget": "Indifférent",
+    "submit": "Rechercher"
+  },
+  "offices": {
+    "title": "Nos bureaux",
+    "text": "Le siège de CK Immobilier est à Yaoundé, quartier Messa. Vous pouvez y passer pour rencontrer l'équipe ou consulter les documents d'un bien.",
+    "hqLabel": "Direction générale et siège social",
+    "hqAddress": "Yaoundé-Messa, BP 3335",
+    "approvalLabel": "Promoteur immobilier agréé",
+    "approval": "Agrément n° 0032/MINDUH/SG/DIEPI du 18 juillet 2013",
+    "gateAlt": "Façade et portail du siège de CK Immobilier à Yaoundé-Messa",
+    "entranceAlt": "Entrée des bureaux de CK Immobilier",
+    "signAlt": "Enseigne CK Immobilier SARL, direction générale et siège social"
+  },
+  "gallery": {
+    "metaTitle": "Galerie — l'équipe CK Immobilier sur le terrain",
+    "title": "Galerie",
+    "intro": "L'équipe au bureau de Yaoundé et sur le terrain, dans les biens que nous proposons à Douala, Yaoundé et sur la route de l'Ouest.",
+    "groupCaption": "Toute l'équipe dans la cour du siège, à Yaoundé-Messa",
+    "fieldTitle": "Sur le terrain",
+    "fieldText": "Visites, état des lieux, remise des clés : l'équipe passe dans chaque bien avant de vous le proposer.",
+    "scenes": {
+      "golf": "Visite de l'immeuble avant la mise en vente",
+      "logpom": "Ouverture du portail pour une visite",
+      "salon": "Photos d'une chambre du duplex pour l'annonce",
+      "cuisine": "État des lieux de la cuisine avant location",
+      "bangou": "Passage à l'auberge de Bangou",
+      "bamena": "Point avec l'équipe de l'auberge de Bamena"
     }
   }
 }

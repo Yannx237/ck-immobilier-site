@@ -16,7 +16,7 @@ export const LegalPage = ({ page }: { page: LegalKey }) => {
   return (
     <Container className="max-w-3xl pt-10 pb-20 lg:pt-14">
       <title>{t(`legal.${page}.metaTitle`)}</title>
-      <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{t(`legal.${page}.title`)}</h1>
+      <h1 className="text-3xl font-bold text-ink sm:text-4xl">{t(`legal.${page}.title`)}</h1>
       <p className="mt-3 text-lg text-muted">{t(`legal.${page}.intro`)}</p>
 
       <div className="mt-10 divide-y divide-line border-t border-line">

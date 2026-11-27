@@ -8,6 +8,7 @@ import { MobileContactBar } from './components/layout/MobileContactBar';
 import { Agency } from './pages/Agency';
 import { Catalog } from './pages/Catalog';
 import { Contact } from './pages/Contact';
+import { Gallery } from './pages/Gallery';
 import { Home } from './pages/Home';
 import { LegalPage } from './pages/LegalPage';
 import { NotFound } from './pages/NotFound';
@@ -41,6 +42,7 @@ const Shell = () => {
           <Route path="/catalogue" element={<Catalog />} />
           <Route path="/property/:id" element={<PropertyDetails />} />
           <Route path="/equipe" element={<Agency />} />
+          <Route path="/galerie" element={<Gallery />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/mentions-legales" element={<LegalPage page="notice" />} />
           <Route path="/confidentialite" element={<LegalPage page="privacy" />} />

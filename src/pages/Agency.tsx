@@ -6,7 +6,9 @@ import { Container, Section } from '../components/ui/Layout';
 import { TextLink } from '../components/ui/TextLink';
 import { WhatsAppIcon } from '../components/ui/icons';
 import { whatsappUrl } from '../config/site';
+import { OfficeSection } from '../components/agency/OfficeSection';
 import { ServicesTimeline } from '../components/agency/ServicesTimeline';
+import { TeamGallery } from '../components/agency/TeamGallery';
 
 export const Agency = () => {
   const { t } = useTranslation();
@@ -18,7 +20,7 @@ export const Agency = () => {
 
       <Container className="grid gap-10 pt-10 pb-16 lg:grid-cols-12 lg:items-center lg:gap-16 lg:pt-14">
         <div className="lg:col-span-7">
-          <h1 className="text-[34px] leading-[1.1] font-semibold tracking-tight text-balance text-ink sm:text-5xl">
+          <h1 className="text-[34px] leading-[1.1] font-bold text-ink sm:text-5xl">
             {t('agency.title')}
           </h1>
           <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted">{t('agency.intro')}</p>
@@ -37,12 +39,22 @@ export const Agency = () => {
       </Container>
 
       <Section className="border-t border-line">
-        <h2 className="text-2xl font-semibold tracking-tight text-ink sm:text-[28px]">{t('agency.servicesTitle')}</h2>
+        <h2 className="text-2xl font-bold text-ink sm:text-[28px]">{t('agency.servicesTitle')}</h2>
         <ServicesTimeline />
       </Section>
 
+      <Section className="border-t border-line">
+        <h2 className="text-2xl font-bold text-ink sm:text-[28px]">{t('agency.team.title')}</h2>
+        <p className="mt-2 mb-8 max-w-[60ch] text-muted">{t('agency.team.text')}</p>
+        <TeamGallery />
+      </Section>
+
+      <Section className="border-t border-line">
+        <OfficeSection />
+      </Section>
+
       <Section tone="mist">
-        <h2 className="text-2xl font-semibold tracking-tight text-ink sm:text-[28px]">{t('agency.commitmentsTitle')}</h2>
+        <h2 className="text-2xl font-bold text-ink sm:text-[28px]">{t('agency.commitmentsTitle')}</h2>
         <ul className="mt-8 grid gap-x-12 gap-y-5 md:grid-cols-2">
           {commitments.map((item) => (
             <li key={item} className="flex items-start gap-3 text-ink">
@@ -58,7 +70,7 @@ export const Agency = () => {
 
       <Section containerClassName="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div>
-          <h2 className="text-2xl font-semibold tracking-tight text-ink">{t('agency.entrustTitle')}</h2>
+          <h2 className="text-2xl font-bold text-ink">{t('agency.entrustTitle')}</h2>
           <p className="mt-2 text-muted">{t('agency.entrustText')}</p>
         </div>
         <ButtonAnchor href={whatsappUrl(t('agency.entrustMessage'))} size="lg" icon={<WhatsAppIcon className="size-5" />}>

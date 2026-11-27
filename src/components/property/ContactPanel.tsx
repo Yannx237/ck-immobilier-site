@@ -3,6 +3,7 @@ import { CalendarCheck, Phone, ShieldCheck } from 'lucide-react';
 import founderPhoto from '../../assets/branding/colbert_kouatcho.webp';
 import { PRIMARY_PHONE, SITE, whatsappUrl } from '../../config/site';
 import type { Property } from '../../data/properties';
+import { formatEuro } from '../../lib/format';
 import { propertyMessage } from '../../lib/property';
 import { ButtonAnchor } from '../ui/Button';
 import { WhatsAppIcon } from '../ui/icons';
@@ -26,9 +27,12 @@ export const ContactPanel = ({ property }: { property: Property }) => {
   const { t } = useTranslation();
 
   return (
-    <div className="rounded-xl bg-white p-6 shadow-soft ring-1 ring-line">
+    <div className="rounded-xl border border-line bg-white p-6 shadow-soft">
       <p className="text-sm text-muted">{t(`property.priceLabel_${property.listingType}`)}</p>
       <Price property={property} size="xl" />
+      {property.listingType === 'SALE' && (
+        <p className="mt-1 text-sm text-muted">{t('home.euroHint', { value: formatEuro(property.price) })}</p>
+      )}
 
       <div className="my-5 border-t border-line pt-5">
         <AgentRow />
