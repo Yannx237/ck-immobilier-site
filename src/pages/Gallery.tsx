@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { GalleryViewer } from '../components/property/PropertyGallery';
+import { SeoHead } from '../components/seo/SeoHead';
 import { Container } from '../components/ui/Layout';
 import { getProperty } from '../data/properties';
 
@@ -31,7 +32,12 @@ export const Gallery = () => {
 
   return (
     <>
-      <title>{t('gallery.metaTitle')}</title>
+      <SeoHead
+        title={t('gallery.metaTitle')}
+        description={t('gallery.intro')}
+        path="/galerie"
+        image={group || undefined}
+      />
 
       <Container className="pt-10 pb-8 sm:pt-14">
         <h1 className="text-[34px] leading-[1.1] font-bold text-ink sm:text-5xl">{t('gallery.title')}</h1>

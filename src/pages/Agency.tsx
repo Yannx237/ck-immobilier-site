@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
 import founderPhoto from '../assets/branding/colbert_kouatcho.webp';
+import { SeoHead } from '../components/seo/SeoHead';
 import { ButtonAnchor } from '../components/ui/Button';
 import { Container, Section } from '../components/ui/Layout';
 import { TextLink } from '../components/ui/TextLink';
@@ -16,7 +17,7 @@ export const Agency = () => {
 
   return (
     <>
-      <title>{t('agency.metaTitle')}</title>
+      <SeoHead title={t('agency.metaTitle')} description={t('agency.intro')} path="/equipe" />
 
       <Container className="grid gap-10 pt-10 pb-16 lg:grid-cols-12 lg:items-center lg:gap-16 lg:pt-14">
         <div className="lg:col-span-7">

@@ -10,9 +10,10 @@ import { Price } from '../components/property/Price';
 import { PropertyFacts } from '../components/property/PropertyFacts';
 import { PropertyGallery } from '../components/property/PropertyGallery';
 import { PropertyMap } from '../components/property/PropertyMap';
+import { SeoHead } from '../components/seo/SeoHead';
 import { ButtonLink } from '../components/ui/Button';
 import { Container, Section } from '../components/ui/Layout';
-import { SITE } from '../config/site';
+import { SITE, absoluteUrl } from '../config/site';
 import { getProperty, properties } from '../data/properties';
 import { useFavorites } from '../hooks/useFavorites';
 import { cn } from '../lib/cn';
@@ -35,7 +36,7 @@ export const PropertyDetails = () => {
   if (!property) {
     return (
       <Section>
-        <title>{t('notFound.metaTitle')}</title>
+        <SeoHead title={t('notFound.metaTitle')} description={t('property.notFoundText')} noIndex />
         <h1 className="text-3xl font-bold text-ink">{t('property.notFoundTitle')}</h1>
         <p className="mt-3 text-muted">{t('property.notFoundText')}</p>
         <ButtonLink to="/catalogue" className="mt-6">
@@ -71,11 +72,45 @@ export const PropertyDetails = () => {
   ].filter(Boolean) as { icon: typeof ShieldCheck; title: string; text: string }[];
 
   const action = 'flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-ink underline-offset-4 hover:bg-mist hover:underline';
+  const propertyPath = `/property/${property.id}`;
+  const propertyUrl = absoluteUrl(propertyPath);
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': property.listingType === 'NIGHT' ? 'LodgingBusiness' : 'RealEstateListing',
+    name: property.title,
+    description: property.description,
+    url: propertyUrl,
+    image: property.images.slice(0, 4).map(absoluteUrl),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: property.district,
+      addressLocality: property.city,
+      addressCountry: 'CM',
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: property.coordinates.lat,
+      longitude: property.coordinates.lng,
+    },
+    offers: {
+      '@type': 'Offer',
+      price: property.price,
+      priceCurrency: 'XAF',
+      availability: 'https://schema.org/InStock',
+      url: propertyUrl,
+    },
+  };
 
   return (
     <>
-      <title>{`${property.title}, ${property.city} — CK Immobilier`}</title>
-      <meta name="description" content={property.description} />
+      <SeoHead
+        title={`${property.title}, ${property.city} — CK Immobilier`}
+        description={property.description}
+        path={propertyPath}
+        image={property.images[0]}
+        type="article"
+        jsonLd={jsonLd}
+      />
 
       <Container className="pt-6 pb-16 max-md:pb-40 lg:max-w-[1180px]">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { ContactForm } from '../components/ContactForm';
+import { SeoHead } from '../components/seo/SeoHead';
 import { ButtonAnchor } from '../components/ui/Button';
 import { Container, Section } from '../components/ui/Layout';
 import { WhatsAppIcon } from '../components/ui/icons';
@@ -25,7 +26,7 @@ export const Contact = () => {
 
   return (
     <>
-      <title>{t('contact.metaTitle')}</title>
+      <SeoHead title={t('contact.metaTitle')} description={t('contact.intro')} path="/contact" />
 
       <Container className="grid gap-12 pt-10 pb-16 lg:grid-cols-12 lg:gap-16 lg:pt-14">
         <div className="lg:col-span-5">

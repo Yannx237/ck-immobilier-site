@@ -4,6 +4,7 @@ import { PropertyCard } from '../components/property/PropertyCard';
 import { PropertyMap } from '../components/property/PropertyMap';
 import { CatalogFilters } from '../components/search/CatalogFilters';
 import { CategoryBar } from '../components/search/CategoryBar';
+import { SeoHead } from '../components/seo/SeoHead';
 import { ButtonAnchor } from '../components/ui/Button';
 import { Select } from '../components/ui/Field';
 import { Container } from '../components/ui/Layout';
@@ -35,7 +36,11 @@ export const Catalog = () => {
 
   return (
     <>
-      <title>{`${t(`catalog.title_${filters.type}`)} — CK Immobilier`}</title>
+      <SeoHead
+        title={`${t(`catalog.title_${filters.type}`)} — CK Immobilier`}
+        description={t('footer.tagline')}
+        path="/catalogue"
+      />
 
       <div className="border-b border-line">
         <Container className="pt-3">

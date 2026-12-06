@@ -7,6 +7,7 @@ import { ZoneGrid } from '../components/home/ZoneGrid';
 import { PropertyCard } from '../components/property/PropertyCard';
 import { CategoryBar } from '../components/search/CategoryBar';
 import { SearchPill } from '../components/search/SearchPill';
+import { SeoHead } from '../components/seo/SeoHead';
 import { Container } from '../components/ui/Layout';
 import { whatsappUrl } from '../config/site';
 import { properties } from '../data/properties';
@@ -31,7 +32,7 @@ export const Home = () => {
 
   return (
     <>
-      <title>{t('home.metaTitle')}</title>
+      <SeoHead title={t('home.metaTitle')} description={t('home.heroText')} path="/" />
 
       {/* Ouverture : une phrase, puis la recherche, comme sur Airbnb. */}
       <Container className="flex flex-col items-center pt-10 pb-8 text-center sm:pt-14">

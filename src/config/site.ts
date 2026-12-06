@@ -2,6 +2,7 @@
 export const SITE = {
   name: 'CK Immobilier SARL',
   shortName: 'CK Immobilier',
+  url: (import.meta.env.VITE_SITE_URL || 'https://ck-immobilier-site.vercel.app').replace(/\/+$/, ''),
   email: 'contact@ck-immobilier.cm',
   whatsappNumber: '237678386875',
   phones: [
@@ -13,6 +14,13 @@ export const SITE = {
 } as const;
 
 export const PRIMARY_PHONE = SITE.phones[0];
+
+export const absoluteUrl = (path: string): string => {
+  if (path.startsWith('http://') || path.startsWith('https://')) {
+    return new URL(path).href;
+  }
+  return new URL(path.startsWith('/') ? path : `/${path}`, `${SITE.url}/`).href;
+};
 
 export const whatsappUrl = (message?: string) =>
   `https://wa.me/${SITE.whatsappNumber}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
