@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SITE, absoluteUrl } from '../../config/site';
+import { mediaUrl } from '../../lib/media';
 
 interface SeoHeadProps {
   title: string;
@@ -52,7 +53,7 @@ export const SeoHead = ({
   title,
   description,
   path,
-  image = '/logo.png',
+  image = mediaUrl('branding/logo.png'),
   type = 'website',
   noIndex = false,
   jsonLd,
@@ -64,7 +65,7 @@ export const SeoHead = ({
   useEffect(() => {
     document.title = title;
 
-    const resolvedImage = absoluteUrl(image || '/logo.png');
+    const resolvedImage = absoluteUrl(image || mediaUrl('branding/logo.png'));
     const canonical = noIndex || path === undefined
       ? null
       : path === '/'

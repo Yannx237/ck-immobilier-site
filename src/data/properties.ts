@@ -1,15 +1,7 @@
-// Seules les photos affichées existent en .webp : les flyers (dont ceux d'une autre agence)
-// sont restés en .jpeg et ne sont donc pas embarqués dans le build.
-const photos = import.meta.glob<string>('../assets/properties/**/*.webp', {
-  eager: true,
-  import: 'default',
-});
+import { mediaUrl } from '../lib/media';
 
-const photo = (path: string) => {
-  const url = photos[`../assets/properties/${path}`];
-  if (!url) throw new Error(`Photo introuvable : ${path}`);
-  return url;
-};
+// Photos hébergées sur le CDN Cloudflare (les sources locales restent dans src/assets/ en sauvegarde).
+const photo = (path: string) => mediaUrl(`properties/${path}`);
 
 const gallery = (folder: string, files: string[]) =>
   files.map((file) => photo(`${folder}/WhatsApp Image 2026-${file}.webp`));

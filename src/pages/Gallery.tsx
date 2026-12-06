@@ -5,10 +5,10 @@ import { GalleryViewer } from '../components/property/PropertyGallery';
 import { SeoHead } from '../components/seo/SeoHead';
 import { Container } from '../components/ui/Layout';
 import { getProperty } from '../data/properties';
+import { mediaUrl } from '../lib/media';
 
 // Scènes générées avec Codex : l'équipe (portraits fictifs, à sa demande) placée sur de vraies photos de nos biens.
-const PHOTOS = import.meta.glob<string>('../assets/gallery/*.webp', { eager: true, import: 'default' });
-const photo = (name: string) => PHOTOS[`../assets/gallery/${name}.webp`];
+const photo = (name: string) => mediaUrl(`gallery/${name}.webp`);
 
 /** Chaque scène : fichier, clé de légende, bien concerné. */
 const SCENES = [

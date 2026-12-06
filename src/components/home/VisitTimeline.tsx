@@ -1,13 +1,15 @@
 import { useTranslation } from 'react-i18next';
 import { FileCheck2, MapPin, MessageCircle } from 'lucide-react';
-import whatsappFigure from '../../assets/branding/visite-whatsapp.webp';
-import welcomeFigure from '../../assets/branding/visite-accueil.webp';
-import documentsFigure from '../../assets/branding/visite-documents.webp';
 import { whatsappUrl } from '../../config/site';
+import { mediaUrl } from '../../lib/media';
 import { PortraitTimeline } from '../ui/PortraitTimeline';
 import { TextLink } from '../ui/TextLink';
 
-const FIGURES = [whatsappFigure, welcomeFigure, documentsFigure];
+const FIGURES = [
+  mediaUrl('branding/visite-whatsapp.webp'),
+  mediaUrl('branding/visite-accueil.webp'),
+  mediaUrl('branding/visite-documents.webp'),
+];
 const ICONS = [MessageCircle, MapPin, FileCheck2];
 
 /** « Comment se passe une visite », dans le même style que « Ce que nous faisons ». */

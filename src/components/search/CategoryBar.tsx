@@ -2,9 +2,9 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BedDouble, Building, Building2, Home, House, MoonStar, type LucideIcon } from 'lucide-react';
 import { cn } from '../../lib/cn';
+import { mediaUrl } from '../../lib/media';
 
-// Icônes 3D générées pour CK (src/assets/icons/cat-<id>.webp) ; une icône au trait sert de repli.
-const ICONS = import.meta.glob<string>('../../assets/icons/cat-*.webp', { eager: true, import: 'default' });
+// Icônes 3D générées pour CK hébergées sur Cloudflare ; une icône au trait sert de repli.
 
 interface Category {
   id: string;
@@ -44,7 +44,7 @@ export const CategoryBar = ({ className }: { className?: string }) => {
       <div className="scrollbar-none flex gap-8 overflow-x-auto sm:gap-10">
         {CATEGORIES.map((cat) => {
           const active = isActive(cat, params, pathname === '/catalogue');
-          const icon = ICONS[`../../assets/icons/cat-${cat.id}.webp`];
+          const icon = mediaUrl(`icons/cat-${cat.id}.webp`);
           const Fallback = cat.fallback;
           return (
             <Link

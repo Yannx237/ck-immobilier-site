@@ -1,12 +1,14 @@
 import { useTranslation } from 'react-i18next';
 import { BedDouble, Building2, KeyRound } from 'lucide-react';
-import salePortrait from '../../assets/branding/services-vente.webp';
-import rentalPortrait from '../../assets/branding/services-location.webp';
-import hospitalityPortrait from '../../assets/branding/services-auberge.webp';
+import { mediaUrl } from '../../lib/media';
 import { PortraitTimeline } from '../ui/PortraitTimeline';
 import { TextLink } from '../ui/TextLink';
 
-const PORTRAITS = [salePortrait, rentalPortrait, hospitalityPortrait];
+const PORTRAITS = [
+  mediaUrl('branding/services-vente.webp'),
+  mediaUrl('branding/services-location.webp'),
+  mediaUrl('branding/services-auberge.webp'),
+];
 const ICONS = [Building2, KeyRound, BedDouble];
 const DESTINATIONS = ['/catalogue?type=SALE', '/catalogue?type=RENT', '/catalogue?type=NIGHT'];
 

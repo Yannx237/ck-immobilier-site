@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Check, Heart, KeyRound, MessageCircle, Share, ShieldCheck } from 'lucide-react';
-import founderPhoto from '../assets/branding/colbert_kouatcho.webp';
 import { MobileContactBar } from '../components/layout/MobileContactBar';
 import { ContactPanel } from '../components/property/ContactPanel';
 import { ListingRow } from '../components/property/ListingRow';
@@ -17,6 +16,9 @@ import { SITE, absoluteUrl } from '../config/site';
 import { getProperty, properties } from '../data/properties';
 import { useFavorites } from '../hooks/useFavorites';
 import { cn } from '../lib/cn';
+import { mediaUrl } from '../lib/media';
+
+const founderPhoto = mediaUrl('branding/colbert_kouatcho.webp');
 import { locationLabel, propertyMessage, specLine } from '../lib/property';
 
 const Block = ({ title, children, className }: { title?: string; children: React.ReactNode; className?: string }) => (

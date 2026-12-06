@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import logo from '../../assets/branding/logo-ck.webp';
 import { SITE } from '../../config/site';
 import { cn } from '../../lib/cn';
+import { mediaUrl } from '../../lib/media';
+
+const logo = mediaUrl('branding/logo-ck.webp');
 
 interface LogoProps {
   tone?: 'dark' | 'light';

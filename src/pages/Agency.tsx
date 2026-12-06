@@ -1,13 +1,15 @@
 import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
-import founderPhoto from '../assets/branding/colbert_kouatcho.webp';
 import { SeoHead } from '../components/seo/SeoHead';
 import { ButtonAnchor } from '../components/ui/Button';
 import { Container, Section } from '../components/ui/Layout';
 import { TextLink } from '../components/ui/TextLink';
 import { WhatsAppIcon } from '../components/ui/icons';
 import { whatsappUrl } from '../config/site';
+import { mediaUrl } from '../lib/media';
 import { OfficeSection } from '../components/agency/OfficeSection';
+
+const founderPhoto = mediaUrl('branding/colbert_kouatcho.webp');
 import { ServicesTimeline } from '../components/agency/ServicesTimeline';
 import { TeamGallery } from '../components/agency/TeamGallery';
 

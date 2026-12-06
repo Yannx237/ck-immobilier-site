@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { BadgeCheck, Clock, MapPin } from 'lucide-react';
-import entrancePhoto from '../../assets/branding/locaux-entree.webp';
-import gatePhoto from '../../assets/branding/locaux-portail.webp';
-import signPhoto from '../../assets/branding/locaux-enseigne.webp';
+import { mediaUrl } from '../../lib/media';
+
+const entrancePhoto = mediaUrl('branding/locaux-entree.webp');
+const gatePhoto = mediaUrl('branding/locaux-portail.webp');
+const signPhoto = mediaUrl('branding/locaux-enseigne.webp');
 
 /** Le siège à Yaoundé-Messa, en vraies photos, avec l'agrément de promoteur affiché sur l'enseigne. */
 export const OfficeSection = () => {

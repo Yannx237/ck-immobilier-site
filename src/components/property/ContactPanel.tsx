@@ -1,13 +1,15 @@
 import { useTranslation } from 'react-i18next';
 import { CalendarCheck, Phone, ShieldCheck } from 'lucide-react';
-import founderPhoto from '../../assets/branding/colbert_kouatcho.webp';
 import { PRIMARY_PHONE, SITE, whatsappUrl } from '../../config/site';
 import type { Property } from '../../data/properties';
 import { formatEuro } from '../../lib/format';
+import { mediaUrl } from '../../lib/media';
 import { propertyMessage } from '../../lib/property';
 import { ButtonAnchor } from '../ui/Button';
 import { WhatsAppIcon } from '../ui/icons';
 import { Price } from './Price';
+
+const founderPhoto = mediaUrl('branding/colbert_kouatcho.webp');
 
 export const AgentRow = () => {
   const { t } = useTranslation();

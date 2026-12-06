@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import doualaPhoto from '../../assets/properties/chambre_douala/WhatsApp Image 2026-07-17 at 18.03.45 (1).webp';
-import yaoundePhoto from '../../assets/properties/general/yaounde-immeuble.webp';
-import ouestPhoto from '../../assets/properties/bangou_auberge/WhatsApp Image 2026-07-25 at 11.10.47.webp';
 import { CITIES, LISTING_TYPES, properties, type City } from '../../data/properties';
+import { mediaUrl } from '../../lib/media';
+
+const doualaPhoto = mediaUrl('properties/chambre_douala/WhatsApp Image 2026-07-17 at 18.03.45 (1).webp');
+const yaoundePhoto = mediaUrl('properties/general/yaounde-immeuble.webp');
+const ouestPhoto = mediaUrl('properties/bangou_auberge/WhatsApp Image 2026-07-25 at 11.10.47.webp');
 
 /** Une photo par ville, différente des couvertures de la grille (jamais le flyer de Bamena). */
 const COVER: Record<City, { src: string; position: string }> = {

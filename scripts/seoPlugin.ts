@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin, ResolvedConfig } from 'vite';
@@ -13,8 +12,10 @@ interface StaticRouteSeo {
 }
 
 const DEFAULT_SITE_URL = 'https://ck-immobilier-site.vercel.app';
+const DEFAULT_MEDIA_BASE_URL = 'https://ck-immobilier-media.pages.dev';
 
 const getSiteUrl = () => (process.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '');
+const getMediaBaseUrl = () => (process.env.VITE_MEDIA_BASE_URL || DEFAULT_MEDIA_BASE_URL).replace(/\/+$/, '');
 
 const escapeHtmlAttr = (value: string) =>
   value
@@ -23,19 +24,22 @@ const escapeHtmlAttr = (value: string) =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 
-const encodeAssetUrl = (siteUrl: string, fileName: string) => {
-  const encodedPath = fileName
-    .split('/')
-    .map((segment) => encodeURIComponent(segment))
-    .join('/');
-  return `${siteUrl}/${encodedPath}`;
+const toMediaPath = (relPath: string): string => {
+  const clean = relPath.replace(/\\/g, '/').replace(/^\/+/, '');
+  const parts = clean.split('/');
+  const file = parts.pop() || '';
+  const dot = file.lastIndexOf('.');
+  const stem = (dot >= 0 ? file.slice(0, dot) : file)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  const ext = dot >= 0 ? file.slice(dot).toLowerCase() : '';
+  const dir = parts.map((p) => p.toLowerCase()).join('/');
+  return dir ? `/${dir}/${stem}${ext}` : `/${stem}${ext}`;
 };
 
 const replaceTag = (html: string, pattern: RegExp, replacement: string) =>
   pattern.test(html) ? html.replace(pattern, replacement) : html.replace('</head>', `  ${replacement}\n  </head>`);
-
-const sha256 = (filePath: string) =>
-  createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
 
 const buildRoutes = (siteUrl: string, resolveImage: (relPath?: string) => string): StaticRouteSeo[] => {
   const staticPages: StaticRouteSeo[] = [
@@ -51,7 +55,7 @@ const buildRoutes = (siteUrl: string, resolveImage: (relPath?: string) => string
       description:
         "CK Immobilier SARL gère en direct un petit nombre de biens : un immeuble à Yaoundé, des appartements à Douala et deux auberges sur la route de l'Ouest. Nous préférons en avoir peu, et les connaître par cœur.",
       ogType: 'website',
-      imageRelPath: 'assets/branding/colbert_kouatcho.webp',
+      imageRelPath: 'branding/colbert_kouatcho.webp',
     },
     {
       path: '/galerie',
@@ -59,7 +63,7 @@ const buildRoutes = (siteUrl: string, resolveImage: (relPath?: string) => string
       description:
         "L'équipe au bureau de Yaoundé et sur le terrain, dans les biens que nous proposons à Douala, Yaoundé et sur la route de l'Ouest.",
       ogType: 'website',
-      imageRelPath: 'assets/gallery/equipe-cour.webp',
+      imageRelPath: 'gallery/equipe-cour.webp',
     },
     {
       path: '/contact',
@@ -99,7 +103,7 @@ const buildRoutes = (siteUrl: string, resolveImage: (relPath?: string) => string
       lng: 11.5243,
       description:
         "Immeuble récent dans le quartier résidentiel du Golf, à Yaoundé. Finitions soignées, parking privatif et vue dégagée. Le titre foncier a été contrôlé à la conservation foncière ; la copie vous est remise avant toute avance.",
-      imageRelPath: 'assets/properties/immeuble_golf/WhatsApp Image 2026-07-22 at 18.09.43 (1).webp',
+      imageRelPath: 'properties/immeuble_golf/WhatsApp Image 2026-07-22 at 18.09.43 (1).webp',
     },
     {
       id: '2',
@@ -112,7 +116,7 @@ const buildRoutes = (siteUrl: string, resolveImage: (relPath?: string) => string
       lng: 9.7421,
       description:
         "Appartement neuf à Logpom, au carrefour Bassong. Toutes les pièces sont climatisées. Chaque logement a sa propre cour fermée, son compteur ENEO prépayé et l'eau courante en continu.",
-      imageRelPath: 'assets/properties/chambre_douala/WhatsApp Image 2026-07-17 at 18.03.47.webp',
+      imageRelPath: 'properties/chambre_douala/WhatsApp Image 2026-07-17 at 18.03.47.webp',
     },
     {
       id: '3',
@@ -125,7 +129,7 @@ const buildRoutes = (siteUrl: string, resolveImage: (relPath?: string) => string
       lng: 10.2311,
       description:
         "Auberge en bordure de la route principale à Bamena. Chambre simple à 10 000 FCFA la nuit, chambre VIP à 15 000 FCFA. Cadre calme, propre, surveillé jour et nuit.",
-      imageRelPath: 'assets/properties/auberge_bamena/facade.webp',
+      imageRelPath: 'properties/auberge_bamena/facade.webp',
     },
     {
       id: '4',
@@ -138,7 +142,7 @@ const buildRoutes = (siteUrl: string, resolveImage: (relPath?: string) => string
       lng: 11.5232,
       description:
         "Grand duplex dans l'Immeuble CK du quartier Golf. Salons spacieux, cuisine équipée, terrasse privative et garage couvert.",
-      imageRelPath: 'assets/properties/immeuble_golf/WhatsApp Image 2026-07-22 at 18.09.42.webp',
+      imageRelPath: 'properties/immeuble_golf/WhatsApp Image 2026-07-22 at 18.09.42.webp',
     },
     {
       id: '5',
@@ -151,7 +155,7 @@ const buildRoutes = (siteUrl: string, resolveImage: (relPath?: string) => string
       lng: 10.2845,
       description:
         "Auberge en bordure de route à Bangou (Bagnou). Chambre simple propre et calme à 5 000 FCFA la nuit, douche et WC carrelés. Espace surveillé 24 h/24 et parking pour votre véhicule.",
-      imageRelPath: 'assets/properties/bangou_auberge/WhatsApp Image 2026-07-25 at 11.10.47 (1).webp',
+      imageRelPath: 'properties/bangou_auberge/WhatsApp Image 2026-07-25 at 11.10.47 (1).webp',
     },
     {
       id: '6',
@@ -164,7 +168,7 @@ const buildRoutes = (siteUrl: string, resolveImage: (relPath?: string) => string
       lng: 9.743,
       description:
         'Appartement calme au carrefour Bassong. Salon lumineux, toutes les pièces climatisées, cuisine équipée. Convient aux familles comme aux professionnels.',
-      imageRelPath: 'assets/properties/general/WhatsApp Image 2026-07-17 at 18.03.41 (3).webp',
+      imageRelPath: 'properties/general/WhatsApp Image 2026-07-17 at 18.03.41 (3).webp',
     },
   ];
 
@@ -229,40 +233,12 @@ export const seoPrerenderPlugin = (): Plugin => {
 
       const baseHtml = fs.readFileSync(indexPath, 'utf8');
       const siteUrl = getSiteUrl();
-      const assetsDir = path.join(outDir, 'assets');
-      const assetFiles = fs.existsSync(assetsDir) ? fs.readdirSync(assetsDir) : [];
+      const mediaBaseUrl = getMediaBaseUrl();
 
-      const hashToEmittedFile = new Map<string, string>();
-      const getEmittedHash = (fileName: string) => {
-        if (!hashToEmittedFile.has(fileName)) {
-          hashToEmittedFile.set(fileName, sha256(path.join(assetsDir, fileName)));
-        }
-        return hashToEmittedFile.get(fileName)!;
-      };
-
-      const resolveImage = (relPath?: string): string => {
-        if (!relPath) return `${siteUrl}/logo.png`;
-        const fileName = relPath.split('/').pop() ?? '';
-        const dotIndex = fileName.lastIndexOf('.');
-        const stem = dotIndex >= 0 ? fileName.slice(0, dotIndex) : fileName;
-        const ext = dotIndex >= 0 ? fileName.slice(dotIndex) : '';
-        const prefix = `${stem}-`;
-
-        const byStem = assetFiles.find((name) => name.startsWith(prefix) && name.endsWith(ext));
-        if (byStem) return encodeAssetUrl(siteUrl, `assets/${byStem}`);
-
-        // Si Vite/Rolldown a dédupliqué deux images identiques sous un seul nom, on retrouve le fichier par hash.
-        const sourcePath = path.join(config.root, 'src', relPath);
-        if (fs.existsSync(sourcePath)) {
-          const sourceHash = sha256(sourcePath);
-          const byHash = assetFiles.find(
-            (name) => name.endsWith(ext) && getEmittedHash(name) === sourceHash,
-          );
-          if (byHash) return encodeAssetUrl(siteUrl, `assets/${byHash}`);
-        }
-
-        return `${siteUrl}/logo.png`;
-      };
+      const resolveImage = (relPath?: string): string =>
+        relPath
+          ? `${mediaBaseUrl}${toMediaPath(relPath)}`
+          : `${mediaBaseUrl}/branding/logo.png`;
 
       const routes = buildRoutes(siteUrl, resolveImage);
 
